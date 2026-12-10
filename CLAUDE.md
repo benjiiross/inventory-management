@@ -52,6 +52,7 @@ npm install && npm run dev
 - `GET /api/inventory` - Filters: warehouse, category
 - `GET /api/orders` - Filters: warehouse, category, status, month
 - `GET /api/dashboard/summary` - All filters
+- `GET /api/reports/quarterly`, `/api/reports/monthly-trends` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
 - `POST/GET /api/restocking-orders` - Submit a restocking order (SKUs and quantities only; server prices it) / list submitted orders, newest first. In memory, lost on restart
