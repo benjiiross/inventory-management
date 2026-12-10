@@ -5,6 +5,49 @@
       <p>{{ t('orders.description') }}</p>
     </div>
 
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">{{ t('orders.submitted.title') }} ({{ submittedOrders.length }})</h3>
+      </div>
+      <div v-if="submittedLoading" class="loading">{{ t('common.loading') }}</div>
+      <div v-else-if="submittedError" class="error">{{ submittedError }}</div>
+      <div v-else-if="submittedOrders.length === 0" class="no-data">{{ t('orders.submitted.empty') }}</div>
+      <div v-else class="table-container">
+        <table class="orders-table submitted-table">
+          <thead>
+            <tr>
+              <th class="col-order-number">{{ t('orders.submitted.orderNumber') }}</th>
+              <th class="col-date">{{ t('orders.submitted.submitted') }}</th>
+              <th class="col-items">{{ t('orders.submitted.items') }}</th>
+              <th class="col-value">{{ t('orders.submitted.total') }}</th>
+              <th class="col-lead-time">{{ t('orders.submitted.leadTime') }}</th>
+              <th class="col-date">{{ t('orders.submitted.expectedDelivery') }}</th>
+              <th class="col-status">{{ t('orders.submitted.status') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="order in submittedOrders" :key="order.id">
+              <td class="col-order-number"><strong>{{ order.order_number }}</strong></td>
+              <td class="col-date">{{ formatSafeDate(order.order_date) }}</td>
+              <td class="col-items">
+                <div v-for="item in order.items" :key="item.sku" class="submitted-item">
+                  {{ translateProductName(item.name) }} x {{ item.quantity }}
+                </div>
+              </td>
+              <td class="col-value"><strong>{{ formatCurrency(order.total_value, currentCurrency) }}</strong></td>
+              <td class="col-lead-time">{{ t('orders.submitted.days', { count: order.lead_time_days }) }}</td>
+              <td class="col-date">{{ formatSafeDate(order.expected_delivery) }}</td>
+              <td class="col-status">
+                <span :class="['badge', getOrderStatusClass(order.status)]">
+                  {{ t(`status.${order.status.toLowerCase()}`) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
@@ -83,6 +126,7 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { formatCurrency } from '../utils/currency'
 
 export default {
   name: 'Orders',
@@ -95,6 +139,9 @@ export default {
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    const submittedOrders = ref([])
+    const submittedLoading = ref(true)
+    const submittedError = ref(null)
 
     // Use shared filters
     const {
@@ -124,6 +171,20 @@ export default {
       }
     }
 
+    // Independent of the global filters
+    const loadSubmittedOrders = async () => {
+      try {
+        submittedLoading.value = true
+        submittedError.value = null
+        const fetched = await api.getRestockingOrders()
+        submittedOrders.value = Array.isArray(fetched) ? fetched : []
+      } catch (err) {
+        submittedError.value = 'Failed to load submitted orders: ' + err.message
+      } finally {
+        submittedLoading.value = false
+      }
+    }
+
     // Watch for filter changes and reload data
     watch([selectedPeriod, selectedLocation, selectedCategory, selectedStatus], () => {
       loadOrders()
@@ -138,7 +199,8 @@ export default {
         'Delivered': 'success',
         'Shipped': 'info',
         'Processing': 'warning',
-        'Backordered': 'danger'
+        'Backordered': 'danger',
+        'Submitted': 'info'
       }
       return statusMap[status] || 'info'
     }
@@ -153,13 +215,27 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    const formatSafeDate = (dateString) => {
+      if (isNaN(new Date(dateString).getTime())) return '-'
+      return formatDate(dateString)
+    }
+
+    onMounted(() => {
+      loadOrders()
+      loadSubmittedOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      submittedOrders,
+      submittedLoading,
+      submittedError,
+      currentCurrency,
+      formatCurrency,
+      formatSafeDate,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -201,6 +277,27 @@ export default {
 
 .col-value {
   width: 120px;
+}
+
+.col-lead-time {
+  width: 110px;
+}
+
+/* Submitted orders table */
+.submitted-table .col-items {
+  width: 280px;
+}
+
+.submitted-item {
+  font-size: 0.875rem;
+  color: #0f172a;
+}
+
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #64748b;
+  font-size: 0.938rem;
 }
 
 /* Items details styling */
