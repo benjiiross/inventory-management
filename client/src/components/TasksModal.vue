@@ -278,20 +278,20 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid #DFE4EC;
 }
 
 .modal-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #0A151E;
   margin: 0;
 }
 
 .close-button {
   background: none;
   border: none;
-  color: #64748b;
+  color: #455669;
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
@@ -302,8 +302,8 @@ export default {
 }
 
 .close-button:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #EEF1F8;
+  color: #0A151E;
 }
 
 .modal-body {
@@ -314,7 +314,7 @@ export default {
 
 .modal-footer {
   padding: 1.5rem 2rem;
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid #DFE4EC;
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -322,8 +322,8 @@ export default {
 
 .btn-secondary {
   padding: 0.75rem 1.5rem;
-  background: #f1f5f9;
-  color: #475569;
+  background: #EEF1F8;
+  color: #455669;
   border: none;
   border-radius: 8px;
   font-weight: 600;
@@ -332,12 +332,12 @@ export default {
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
+  background: #DFE4EC;
 }
 
 /* Task Form */
 .task-form {
-  background: #f8fafc;
+  background: #F4F6FC;
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -372,13 +372,13 @@ export default {
 label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
+  color: #455669;
 }
 
 .task-input,
 .task-select {
   padding: 0.75rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #DFE4EC;
   border-radius: 8px;
   font-size: 0.95rem;
   transition: border-color 0.2s ease;
@@ -388,7 +388,7 @@ label {
 .task-input:focus,
 .task-select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #00A2A3;
 }
 
 .task-select {
@@ -398,7 +398,7 @@ label {
 
 .task-add-btn {
   padding: 0.75rem 1.75rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #173044 0%, #077C84 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -420,14 +420,14 @@ label {
 
 .tasks-divider {
   height: 1px;
-  background: #e2e8f0;
+  background: #DFE4EC;
   margin: 2rem 0;
 }
 
 .no-tasks {
   text-align: center;
   padding: 3rem;
-  color: #64748b;
+  color: #455669;
   font-size: 1.1rem;
   font-style: italic;
 }
@@ -440,14 +440,14 @@ label {
 
 .task-item {
   background: white;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #DFE4EC;
   border-radius: 10px;
   padding: 1rem 1.25rem;
   transition: all 0.2s ease;
 }
 
 .task-item:hover {
-  border-color: #cbd5e1;
+  border-color: #C3CAD4;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
@@ -460,7 +460,7 @@ label {
 }
 
 .task-item.priority-low {
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid #00DECC;
 }
 
 .task-item.completed {
@@ -486,7 +486,7 @@ label {
   width: 20px;
   height: 20px;
   cursor: pointer;
-  accent-color: #667eea;
+  accent-color: #00A2A3;
   flex-shrink: 0;
 }
 
@@ -494,7 +494,7 @@ label {
   flex: 1;
   cursor: pointer;
   user-select: none;
-  color: #0f172a;
+  color: #0A151E;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
@@ -502,7 +502,7 @@ label {
 
 .task-item.completed .task-title {
   text-decoration: line-through;
-  color: #94a3b8;
+  color: #8796A9;
 }
 
 .task-delete-btn {
@@ -554,8 +554,8 @@ label {
 }
 
 .priority-badge.low {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #E7ECF2;
+  color: #173044;
 }
 
 .task-due-date {
@@ -563,11 +563,11 @@ label {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.813rem;
-  color: #64748b;
+  color: #455669;
 }
 
 .task-due-date svg {
-  color: #94a3b8;
+  color: #8796A9;
 }
 
 .status-badge {
@@ -589,8 +589,8 @@ label {
 }
 
 .status-badge.upcoming {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #E7ECF2;
+  color: #173044;
 }
 
 .status-badge.completed {

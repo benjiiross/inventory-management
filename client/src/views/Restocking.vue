@@ -335,19 +335,19 @@ export default {
 .budget-bound {
   font-size: 0.813rem;
   font-weight: 600;
-  color: #64748b;
+  color: #455669;
 }
 
 .budget-slider {
   width: 100%;
-  accent-color: #0f172a;
+  accent-color: #0A151E;
   cursor: pointer;
 }
 
 .empty-state {
   text-align: center;
   padding: 2rem;
-  color: #64748b;
+  color: #455669;
   font-size: 0.938rem;
 }
 
@@ -365,14 +365,14 @@ export default {
 }
 
 .restocking-table tfoot td {
-  border-top: 1px solid #e2e8f0;
-  color: #0f172a;
+  border-top: 1px solid #DFE4EC;
+  color: #0A151E;
 }
 
 .footer-label {
   text-align: right;
   font-weight: 600;
-  color: #64748b;
+  color: #455669;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
@@ -397,18 +397,18 @@ export default {
 
 .confirmation-number {
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
 }
 
 .confirmation-link {
   margin-left: auto;
-  color: #2563eb;
+  color: #077C84;
   font-weight: 500;
   text-decoration: none;
 }
 
 .confirmation-link:hover {
-  color: #1e40af;
+  color: #173044;
   text-decoration: underline;
 }
 
@@ -420,9 +420,9 @@ export default {
 
 .place-order-btn {
   padding: 0.625rem 1.25rem;
-  background: #0f172a;
+  background: #173044;
   color: white;
-  border: 1px solid #0f172a;
+  border: 1px solid #0A151E;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -431,13 +431,13 @@ export default {
 }
 
 .place-order-btn:hover:not(:disabled) {
-  background: #1e293b;
+  background: #0A151E;
 }
 
 .place-order-btn:disabled {
-  background: #e2e8f0;
-  border-color: #e2e8f0;
-  color: #64748b;
+  background: #DFE4EC;
+  border-color: #DFE4EC;
+  color: #455669;
   cursor: not-allowed;
 }
 </style>

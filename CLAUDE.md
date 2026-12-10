@@ -74,7 +74,11 @@ npm install && npm run dev
 - Styles: `client/src/App.vue`
 
 ## Design System
-- Colors: Slate/gray (#0f172a, #64748b, #e2e8f0)
-- Status: green/blue/yellow/red
-- Charts: Custom SVG, CSS Grid for layouts
+Sia brand (from the Sia document skills). Refer to the firm as "Sia" only.
+- Font: `Sora-SIA` first in the stack (installed on Sia machines, system sans fallback elsewhere). Do not substitute plain "Sora".
+- Text and surfaces: Cool Black `#0A151E` (body), Navy `#173044` (headings, primary buttons, dark fills), Cool Gray `#455669` (secondary text), Med Gray `#8796A9` (tertiary), Light Gray `#F4F6FC` (page background, table headers). Derived neutrals: borders `#DFE4EC`, hover fill `#EEF1F8`.
+- Accent: Teal `#00DECC` is an accent only (nav underline, the "/" before page titles, left borders). Dark Teal `#077C84` for accent text and gradients, Med Teal `#00A2A3` for focus rings and form accents. Never a page background or large fill.
+- Status: green/amber/red keep their meaning. "Info" and "primary" use Navy and Teal, not blue.
+- Charts: custom SVG and CSS Grid, navy-to-teal gradients for bars.
+- Logo: `client/public/brand/sia-logo.svg` (wordmark) and `sia-ascent-slash.svg` (favicon). Both come from the Sia brand assets.
 - No emojis in UI

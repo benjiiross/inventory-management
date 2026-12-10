@@ -181,12 +181,12 @@ export default {
 
       // If change is within ±2%, consider it stable and show blue
       if (changePercent <= 2) {
-        return '#3b82f6' // Blue for stable
+        return '#173044' // Blue for stable
       }
 
       if (change > 0) return '#10b981' // Green for increasing
       if (change < 0) return '#ef4444' // Red for decreasing
-      return '#3b82f6' // Blue for no change
+      return '#173044' // Blue for no change
     }
 
     const translatePeriod = (period) => {
@@ -233,7 +233,7 @@ export default {
 
 .trend-card {
   background: white;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #DFE4EC;
   border-radius: 10px;
   padding: 1.5rem;
   transition: all 0.2s ease;
@@ -248,7 +248,7 @@ export default {
 }
 
 .stable-card {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid #00DECC;
 }
 
 .decreasing-card {
@@ -261,7 +261,7 @@ export default {
   gap: 1rem;
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #EEF1F8;
 }
 
 .trend-icon {
@@ -282,8 +282,8 @@ export default {
 }
 
 .stable-card .trend-icon {
-  background: #dbeafe;
-  color: #2563eb;
+  background: #E7ECF2;
+  color: #077C84;
 }
 
 .decreasing-card .trend-icon {
@@ -294,7 +294,7 @@ export default {
 .trend-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #64748b;
+  color: #455669;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -302,7 +302,7 @@ export default {
 .trend-count {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
   margin-top: 0.25rem;
 }
 
@@ -317,18 +317,18 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0.75rem;
-  background: #f8fafc;
+  background: #F4F6FC;
   border-radius: 6px;
   transition: background 0.2s;
 }
 
 .trend-item:hover {
-  background: #f1f5f9;
+  background: #EEF1F8;
 }
 
 .item-name {
   font-size: 0.875rem;
-  color: #0f172a;
+  color: #0A151E;
   font-weight: 500;
   flex: 1;
   overflow: hidden;
@@ -348,7 +348,7 @@ export default {
 }
 
 .stable-card .item-change {
-  color: #3b82f6;
+  color: #173044;
 }
 
 .decreasing-card .item-change {
@@ -356,12 +356,12 @@ export default {
 }
 
 .item-change.neutral {
-  color: #64748b;
+  color: #455669;
 }
 
 .more-items {
   font-size: 0.813rem;
-  color: #64748b;
+  color: #455669;
   font-style: italic;
   text-align: center;
   padding: 0.5rem;
