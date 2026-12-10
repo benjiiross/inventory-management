@@ -206,20 +206,20 @@ const getSummaryCardClass = () => {
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #DFE4EC;
 }
 
 .modal-title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
   letter-spacing: -0.025em;
 }
 
 .close-button {
   background: none;
   border: none;
-  color: #64748b;
+  color: #455669;
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
@@ -230,8 +230,8 @@ const getSummaryCardClass = () => {
 }
 
 .close-button:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #EEF1F8;
+  color: #0A151E;
 }
 
 .modal-body {
@@ -245,7 +245,7 @@ const getSummaryCardClass = () => {
   align-items: center;
   gap: 1.25rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #DFE4EC;
   margin-bottom: 1.5rem;
 }
 
@@ -280,13 +280,13 @@ const getSummaryCardClass = () => {
 .item-name {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
   margin: 0 0 0.5rem 0;
 }
 
 .item-sku {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #455669;
   font-family: 'Monaco', 'Courier New', monospace;
 }
 
@@ -329,8 +329,8 @@ const getSummaryCardClass = () => {
 }
 
 .summary-card.primary {
-  border-color: #bfdbfe;
-  background: #eff6ff;
+  border-color: #D3DCE6;
+  background: #F1F4F8;
 }
 
 .summary-card.success-card {
@@ -353,19 +353,19 @@ const getSummaryCardClass = () => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: #455669;
   margin-bottom: 0.5rem;
 }
 
 .summary-value {
   font-size: 1.875rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
 }
 
 .summary-subtitle {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #455669;
   margin-top: 0.25rem;
 }
 
@@ -386,24 +386,24 @@ const getSummaryCardClass = () => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: #455669;
 }
 
 .info-value {
   font-size: 0.938rem;
-  color: #0f172a;
+  color: #0A151E;
   font-weight: 500;
 }
 
 .info-value.total-value {
   font-size: 1.125rem;
-  color: #2563eb;
+  color: #077C84;
   font-weight: 700;
 }
 
 .modal-footer {
   padding: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #DFE4EC;
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
@@ -411,20 +411,20 @@ const getSummaryCardClass = () => {
 
 .btn-secondary {
   padding: 0.625rem 1.25rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #EEF1F8;
+  border: 1px solid #DFE4EC;
   border-radius: 8px;
   font-weight: 500;
   font-size: 0.875rem;
-  color: #334155;
+  color: #173044;
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
+  background: #DFE4EC;
+  border-color: #C3CAD4;
 }
 
 /* Modal transition animations */

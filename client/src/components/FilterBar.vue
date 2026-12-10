@@ -102,8 +102,8 @@ export default {
 
 <style scoped>
 .filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #F4F6FC;
+  border-bottom: 1px solid #DFE4EC;
   padding: 0.75rem 0;
   position: sticky;
   top: 70px;
@@ -135,16 +135,16 @@ export default {
 .filter-group label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: #455669;
   white-space: nowrap;
 }
 
 .filter-select {
   padding: 0.4rem 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #C3CAD4;
   border-radius: 6px;
   font-size: 0.813rem;
-  color: #0f172a;
+  color: #0A151E;
   background: white;
   cursor: pointer;
   transition: all 0.2s;
@@ -153,13 +153,13 @@ export default {
 }
 
 .filter-select:hover {
-  border-color: #94a3b8;
+  border-color: #8796A9;
 }
 
 .filter-select:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: #00A2A3;
+  box-shadow: 0 0 0 3px rgba(0, 162, 163, 0.1);
 }
 
 .reset-filters-btn {
@@ -168,18 +168,18 @@ export default {
   justify-content: center;
   padding: 0.4rem;
   background: white;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #DFE4EC;
   border-radius: 6px;
-  color: #64748b;
+  color: #455669;
   cursor: pointer;
   transition: all 0.2s;
   flex-shrink: 0;
 }
 
 .reset-filters-btn:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  background: #F4F6FC;
+  border-color: #C3CAD4;
+  color: #0A151E;
 }
 
 .reset-filters-btn:disabled {

@@ -3,7 +3,9 @@
     <header class="top-nav">
       <div class="nav-container">
         <div class="logo">
-          <h1>{{ t('nav.companyName') }}</h1>
+          <h1 class="logo-mark">
+            <img src="/brand/sia-logo.svg" alt="Sia" class="logo-img" />
+          </h1>
           <span class="subtitle">{{ t('nav.subtitle') }}</span>
         </div>
         <nav class="nav-tabs">
@@ -22,6 +24,9 @@
           <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
             {{ t('nav.demandForecast') }}
           </router-link>
+          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }">
+            {{ t('nav.restocking') }}
+          </router-link>
           <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
             Reports
           </router-link>
@@ -33,7 +38,7 @@
         />
       </div>
     </header>
-    <FilterBar />
+    <FilterBar v-if="$route.path !== '/restocking'" />
     <main class="main-content">
       <router-view />
     </main>
@@ -169,9 +174,9 @@ export default {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
+  font-family: 'Sora-SIA', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #F4F6FC;
+  color: #0A151E;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -184,7 +189,7 @@ body {
 
 .top-nav {
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #DFE4EC;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
@@ -211,23 +216,33 @@ body {
 
 .logo {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.75rem;
 }
 
-.logo h1 {
-  font-size: 1.375rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.025em;
+.logo-mark {
+  display: flex;
+  margin: 0;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
 }
 
 .subtitle {
   font-size: 0.813rem;
-  color: #64748b;
+  color: #455669;
   font-weight: 400;
   padding-left: 0.75rem;
-  border-left: 1px solid #e2e8f0;
+  border-left: 2px solid #00DECC;
+}
+
+@media (max-width: 1360px) {
+  .subtitle {
+    display: none;
+  }
 }
 
 .nav-tabs {
@@ -237,7 +252,7 @@ body {
 
 .nav-tabs a {
   padding: 0.625rem 1.25rem;
-  color: #64748b;
+  color: #455669;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.938rem;
@@ -247,13 +262,14 @@ body {
 }
 
 .nav-tabs a:hover {
-  color: #0f172a;
-  background: #f1f5f9;
+  color: #0A151E;
+  background: #EEF1F8;
 }
 
 .nav-tabs a.active {
-  color: #2563eb;
-  background: #eff6ff;
+  color: #173044;
+  font-weight: 600;
+  background: transparent;
 }
 
 .nav-tabs a.active::after {
@@ -262,8 +278,8 @@ body {
   bottom: -1px;
   left: 0;
   right: 0;
-  height: 2px;
-  background: #2563eb;
+  height: 3px;
+  background: #00DECC;
 }
 
 .main-content {
@@ -278,16 +294,23 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.page-header h2::before {
+  content: '/';
+  color: #00DECC;
+  margin-right: 0.625rem;
+  font-weight: 700;
+}
+
 .page-header h2 {
   font-size: 1.875rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
   margin-bottom: 0.375rem;
   letter-spacing: -0.025em;
 }
 
 .page-header p {
-  color: #64748b;
+  color: #455669;
   font-size: 0.938rem;
 }
 
@@ -302,17 +325,17 @@ body {
   background: white;
   padding: 1.25rem;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #DFE4EC;
   transition: all 0.2s ease;
 }
 
 .stat-card:hover {
-  border-color: #cbd5e1;
+  border-color: #C3CAD4;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .stat-label {
-  color: #64748b;
+  color: #455669;
   font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -323,7 +346,7 @@ body {
 .stat-value {
   font-size: 2.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
   letter-spacing: -0.025em;
 }
 
@@ -340,14 +363,14 @@ body {
 }
 
 .stat-card.info .stat-value {
-  color: #2563eb;
+  color: #077C84;
 }
 
 .card {
   background: white;
   border-radius: 10px;
   padding: 1.25rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #DFE4EC;
   margin-bottom: 1.25rem;
 }
 
@@ -357,13 +380,13 @@ body {
   align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.875rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #DFE4EC;
 }
 
 .card-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0A151E;
   letter-spacing: -0.025em;
 }
 
@@ -377,16 +400,16 @@ table {
 }
 
 thead {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: #F4F6FC;
+  border-top: 1px solid #DFE4EC;
+  border-bottom: 1px solid #DFE4EC;
 }
 
 th {
   text-align: left;
   padding: 0.5rem 0.75rem;
   font-weight: 600;
-  color: #475569;
+  color: #455669;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -394,8 +417,8 @@ th {
 
 td {
   padding: 0.5rem 0.75rem;
-  border-top: 1px solid #f1f5f9;
-  color: #334155;
+  border-top: 1px solid #EEF1F8;
+  color: #173044;
   font-size: 0.875rem;
 }
 
@@ -404,7 +427,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: #f8fafc;
+  background: #F4F6FC;
 }
 
 .badge {
@@ -433,8 +456,8 @@ tbody tr:hover {
 }
 
 .badge.info {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #E7ECF2;
+  color: #173044;
 }
 
 .badge.increasing {
@@ -448,7 +471,7 @@ tbody tr:hover {
 }
 
 .badge.stable {
-  background: #e0e7ff;
+  background: #E7ECF2;
   color: #3730a3;
 }
 
@@ -463,14 +486,14 @@ tbody tr:hover {
 }
 
 .badge.low {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #E7ECF2;
+  color: #173044;
 }
 
 .loading {
   text-align: center;
   padding: 3rem;
-  color: #64748b;
+  color: #455669;
   font-size: 0.938rem;
 }
 
